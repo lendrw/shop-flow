@@ -26,7 +26,7 @@ services:
       - .env
     ports:
       - "3333:3333"
-    command: sh -c "npx prisma migrate deploy && node dist/server.js"
+    command: sh -c "npm --workspace shop-flow-api run prisma:deploy && node apps/api/dist/server.js"
 
 volumes:
   postgres_data:

@@ -1,53 +1,28 @@
 {
-  "name": "shop-flow-api",
+  "name": "shop-flow",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "overrides": {
+    "esbuild": "0.25.0",
+    "postcss": "8.5.10",
+    "next": {
+      "postcss": "8.5.10"
+    }
+  },
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
-    "prisma:studio": "prisma studio",
-    "test": "vitest run",
-    "test:watch": "vitest"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
-  },
-  "dependencies": {
-    "@aws-sdk/client-s3": "^3.726.0",
-    "@aws-sdk/s3-request-presigner": "^3.726.0",
-    "@prisma/client": "^6.2.1",
-    "bcryptjs": "^2.4.3",
-    "cookie-parser": "^1.4.7",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "express-async-errors": "^3.1.1",
-    "helmet": "^8.0.0",
-    "jsonwebtoken": "^9.0.2",
-    "morgan": "^1.10.0",
-    "multer": "^1.4.5-lts.1",
-    "swagger-ui-express": "^5.0.1",
-    "zod": "^3.24.1"
-  },
-  "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
-    "@types/cookie-parser": "^1.4.8",
-    "@types/cors": "^2.8.17",
-    "@types/express": "^4.17.21",
-    "@types/jsonwebtoken": "^9.0.7",
-    "@types/morgan": "^1.9.9",
-    "@types/multer": "^1.4.12",
-    "@types/node": "^22.10.6",
-    "@types/supertest": "^6.0.2",
-    "@types/swagger-ui-express": "^4.1.7",
-    "prisma": "^6.2.1",
-    "supertest": "^7.2.2",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.3",
-    "vitest": "^2.1.8"
+    "dev:api": "npm --workspace shop-flow-api run dev",
+    "dev:web": "npm --workspace shop-flow-web run dev",
+    "build:api": "npm --workspace shop-flow-api run build",
+    "build:web": "npm --workspace shop-flow-web run build",
+    "test:api": "npm --workspace shop-flow-api run test",
+    "typecheck:web": "npm --workspace shop-flow-web run typecheck",
+    "prisma:generate": "npm --workspace shop-flow-api run prisma:generate",
+    "prisma:migrate": "npm --workspace shop-flow-api run prisma:migrate",
+    "prisma:studio": "npm --workspace shop-flow-api run prisma:studio",
+    "seed": "npm --workspace shop-flow-api run seed"
   }
 }

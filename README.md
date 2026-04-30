@@ -1,4 +1,41 @@
-# Shop Flow API
+# Shop Flow
+
+Monorepo for the Shop Flow API and web storefront.
+
+## Structure
+
+```text
+shop-flow/
+├─ apps/
+│  ├─ api/
+│  │  ├─ src/
+│  │  │  ├─ modules/
+│  │  │  ├─ middlewares/
+│  │  │  ├─ config/
+│  │  │  ├─ lib/
+│  │  │  ├─ types/
+│  │  │  └─ utils/
+│  │  ├─ tests/
+│  │  └─ package.json
+│  └─ web/
+│     ├─ src/
+│     │  ├─ app/
+│     │  ├─ components/
+│     │  ├─ features/
+│     │  ├─ hooks/
+│     │  ├─ lib/
+│     │  ├─ services/
+│     │  ├─ stores/
+│     │  └─ types/
+│     └─ package.json
+└─ packages/
+   ├─ database/
+   │  ├─ migrations/
+   │  ├─ seeds/
+   │  └─ schema.prisma
+   └─ shared/
+      └─ src/
+```
 
 TypeScript backend for e-commerce with JWT authentication, PostgreSQL, Prisma, persisted cart, orders, and S3 image uploads.
 
@@ -15,14 +52,16 @@ TypeScript backend for e-commerce with JWT authentication, PostgreSQL, Prisma, p
 
 ```bash
 cp .env.example .env
+cp apps/web/.env.example apps/web/.env.local
 npm install
 docker compose up -d postgres
 npm run prisma:migrate
-npx prisma db seed
-npm run dev
+npm run seed
+npm run dev:api
 ```
 
 The API runs at `http://localhost:3333`.
+The web app runs at `http://localhost:3000` with `npm run dev:web`.
 
 The seed creates an initial admin:
 
@@ -74,5 +113,5 @@ docker compose up --build
 ## Tests
 
 ```bash
-npm test
+npm run test:api
 ```

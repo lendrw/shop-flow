@@ -1,0 +1,26 @@
+{
+  "name": "@shop-flow/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate --schema schema.prisma",
+    "migrate": "prisma migrate dev --schema schema.prisma",
+    "deploy": "prisma migrate deploy --schema schema.prisma",
+    "studio": "prisma studio --schema schema.prisma",
+    "seed": "tsx seeds/seed.ts"
+  },
+  "prisma": {
+    "schema": "schema.prisma",
+    "seed": "tsx seeds/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1",
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "prisma": "^6.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

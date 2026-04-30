@@ -3,3 +3,12 @@ dist
 .env
 coverage
 *.log
+.next
+out
+apps/*/node_modules
+apps/*/dist
+apps/*/coverage
+apps/web/.next
+apps/web/out
+apps/web/.env.local
+packages/*/node_modules
