@@ -43,3 +43,22 @@ export type AuthSession = {
   accessToken: string;
   refreshToken: string;
 };
+
+export type OrderStatus = "pending" | "paid" | "shipped" | "delivered" | "canceled";
+
+export type OrderItem = {
+  id: string;
+  productId: string;
+  quantity: number;
+  price: number;
+  product?: Product;
+};
+
+export type Order = {
+  id: string;
+  userId: string;
+  status: OrderStatus;
+  total: number;
+  items: OrderItem[];
+  createdAt?: string;
+};

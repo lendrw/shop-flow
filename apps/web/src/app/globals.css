@@ -1,72 +1,36 @@
-:root {
-  color-scheme: light;
-  --background: #f7f8fa;
-  --foreground: #16181d;
-  --muted: #626976;
-  --border: #dfe3ea;
-  --accent: #0f766e;
+@import "tailwindcss";
+
+@theme {
+  --color-shop-blue: #0046be;
+  --color-shop-blue-dark: #00328f;
+  --color-shop-yellow: #ffd400;
+  --color-shop-red: #e30613;
+  --color-shop-background: #f2f4f8;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  :root {
+    color-scheme: light;
+  }
 
-html,
-body {
-  min-height: 100%;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
-}
+  body {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, #e8f0ff 0, rgba(232, 240, 255, 0) 260px),
+      #f2f4f8;
+    color: #111827;
+    font-family: Arial, Helvetica, sans-serif;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  button {
+    cursor: pointer;
+  }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-.shell {
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 48px 0;
-}
-
-.intro {
-  display: grid;
-  gap: 12px;
-  max-width: 640px;
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--accent);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1;
-}
-
-p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.6;
+  button:disabled {
+    cursor: not-allowed;
+  }
 }

@@ -11,6 +11,15 @@ export type ProductFilters = {
   maxPrice?: number;
 };
 
+export type ProductInput = {
+  name: string;
+  description: string;
+  price: number;
+  stock: number;
+  imageUrl?: string;
+  categoryId: string;
+};
+
 export const productService = {
   list(filters: ProductFilters = {}) {
     const params = new URLSearchParams();
@@ -27,5 +36,15 @@ export const productService = {
 
   get(id: string) {
     return apiClient<Product>(`/products/${id}`);
+  },
+
+  create(input: ProductInput, token: string) {
+    return apiClient<Product>("/products", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      body: input
+    });
   }
 };
